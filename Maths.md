@@ -30,7 +30,7 @@ The math types and functions live in the `Compose3D.Maths` namespace.
 
 ##Vectors
 
-Vectors lift the scalar values into _n_th dimension. They are used to represent 
+Vectors lift the scalar values into _n_ th dimension. They are used to represent 
 position, direction, color, and many other things that are considered when generating
 3D graphics. The main operations of vectors are the same as of scalar values: 
 addition, subraction, multiplication, and division. These are calculated in a 
