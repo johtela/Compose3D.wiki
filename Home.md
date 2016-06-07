@@ -1,5 +1,7 @@
 # Compose3D - A Library for Writing OpenGL Applications in C# #
 
+![Screenshot](https://raw.githubusercontent.com/wiki/johtela/Compose3D/Images/Screenshot.png)
+
 Compose3D is a C# library that helps writing OpenGL applications in C#. Its main new offering is the ability 
 to write GLSL shaders in C#. The library includes other functionality that simplifies the OpenGL API and 
 provides higher-level concepts to work with. Below is a list of example features and reasons why you might 
