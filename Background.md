@@ -32,7 +32,7 @@ is limited, and most of them are not designed to be used by programmers, but rat
 game and content designers. Also, their licensing model might prevent using them in 
 certain scenarios, or at least make it prohibitively expensive. 
 
-Despite its shortcomings, OpenGL has a lot of benefits as well. It is cross-platform;
+Despite its shortcomings, OpenGL has a lot going for it still. It is cross-platform;
 supported in desktop computers, mobile devices, and on the web. It is OS neutral; you
 can write applications that work on Windows, MacOS, and Linux. It is also supported
 by almost all of the hardware vendors, so you can be sure that all the 3D capable
