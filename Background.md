@@ -27,7 +27,7 @@ realistic or high-performance graphics.
 If you are out to write a game, there are also many game engines that can produce
 really nice looking graphics. Unity is a popular example of this kind of product. 
 Game engines' primary drawback is that they are not programming libraries but more
-like toolkits for building 3D content, and games of a certain genre. Their flexibility 
+like toolkits for building 3D content, and games of specific genres. Their flexibility 
 is limited, and most of them are not designed to be used by programmers, but rather 
 game and content designers. Also, their licensing model might prevent using them in 
 certain scenarios, or at least make it prohibitively expensive. 
