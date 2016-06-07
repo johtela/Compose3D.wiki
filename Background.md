@@ -64,7 +64,7 @@ more enjoyable in C# and .NET. Its main design goals are:
 -   implement the most important operations and functions provided by GLSL.
 
 In addition to simplifying OpenGL programming, Compose3D also provides a lot of 
-functionality that is not directly dependent on OpenGL. This includes things like:
+functionality that is not directly depending on OpenGL. This includes things like:
 
 -   creating complex geometries and meshes from simple primitives, composing and 
     enriching them with various tools usually found in 3D modelling software,
