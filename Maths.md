@@ -65,7 +65,7 @@ type name, not at the beginning. I.e. instead of `ivec2` the type is named `Vec2
 Compose3D. This is to prevent confusing them to interface types which also begin with 
 capital `I`.
 
-Also the operations defined for vectors are as similar to GLSL as possible. The main 
+The operations defined for vectors are as similar to GLSL as possible. The main 
 arithmetic operators are overloaded, so that the syntax is also similar. The overloaded
 operators are.
 
@@ -75,7 +75,7 @@ operators are.
 - `v1 * v2` multiplication, and
 - `v1 / v2` division.
 
-Also the scalar versions are available for multiplication and division (`v` is a
+The scalar versions are available for multiplication and division (`v` is a
 vector type, and `s` is a primitive type, like `float` or `int`.
 
 - `v * s`, and
@@ -84,7 +84,7 @@ vector type, and `s` is a primitive type, like `float` or `int`.
 Other commonly used operations on vectors are dot product (`Dot ()`) and length of the
 vector, which is defined as the property `Length`. 
 
-Also equality and inequality operators are overloaded, of course:
+Equality and inequality operators are overloaded, of course:
 
 - `v1 == v2`, equality (same as `v1.Equals (v2)`),
 - `v1 != v2`, inequality.
