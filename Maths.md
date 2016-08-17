@@ -123,7 +123,7 @@ In GLSL there are distinct vector types for each component type and vector dimen
 Implementing these directly in C# would result in a lot of duplicate code that would
 look almost identical across the types. Still, there is no easy way to generalize
 the code using generics, because primitive types share no common interfaces of base 
-classes, and number of components cannot reasonably be represented by a type.
+classes, and the amount of components cannot reasonably be represented by a type.
 
 For this reason Compose3D uses a couple of tricks to reduce the duplicate code. First,
 the code for basic vector types is actually generated from T4 templates. This reduces
