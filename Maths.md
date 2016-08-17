@@ -263,10 +263,4 @@ type.
 
 ##Matrices
 
-One distinction between Compose3D and OpenTK is that in the former the matrices are 
-defined in the column-major manner. OpenTK chooses the row-major way for some reason. 
-This choice is significant for many reasons, one of which is that it determines also 
-the order in which the matrices should be multiplied. Given two matrices _M_ and _N_, 
-if you want to first apply _M_ and then _N_, you should multiply them together in this 
-order: _N_ * _M_. The same applies if you want to transform a vector _V_ by matrix _M_. 
-The correct order of multiplicands is: _M_ * _V_.
+One distinction between Compose3D and OpenTK is how matrices are represented. In order to maintain compatibility to GLSL Compose3D follows the column-major convention whereas OpenTK employs the row-major convention. This choice is significant for many reasons, one of them being that it also determines the order in which matrices should be multiplied. Given two matrices _M_ and _N_ that represent some transformations, if you want to first apply _M_ and then _N_, you should multiply the matrices in this order: _N_ * _M_. The same applies if you want to transform a vector _V_ by matrix _M_. The correct order of multiplicands is: _M_ * _V_.
