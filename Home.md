@@ -11,7 +11,7 @@ want to use the library:
     objects like shaders, programs, and uniforms into generic types hiding the complexity of the API.
 -	You can write the GLSL shaders in C# using LINQ syntax. Shaders are modeled as processors that transform 
 	input data 	structures such as vertices and normals into output data structures like color and depth buffer.
--	The GLSL datatypes such as vectors, matrices and samplers are included in the library as C# structs and classes. 
+-	GLSL datatypes such as vectors, matrices and samplers are included in the library as C# structs and classes. 
 	GLSL functions are also provided and they have the same implementation as in GLSL. So, the calculations and 
 	math work the same way in C# and GLSL allowing you to move code between C# and GLSL in a seamless way.
 -	Compose3D makes creating 3D geometries a breeze by offering a composable way to construct them. You can build 
