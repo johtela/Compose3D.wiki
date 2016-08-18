@@ -263,4 +263,10 @@ type.
 
 ##Matrices
 
-One distinction between Compose3D and OpenTK is how matrices are represented. In order to maintain compatibility to GLSL Compose3D follows the column-major convention whereas OpenTK employs the row-major convention. This choice is significant for many reasons, one of them being that it also determines the order in which matrices should be multiplied. Given two matrices _M_ and _N_ that represent some transformations, if you want to first apply _M_ and then _N_, you should multiply the matrices in this order: _N_ * _M_. The same applies if you want to transform a vector _V_ by matrix _M_. The correct order of multiplicands is: _M_ * _V_.
+One distinction between Compose3D and OpenTK is how matrices are represented. To maintain compatibility with GLSL, in Compose3D matrices are defined in the column-major manner whereas OpenTK employs the row-major convention. This choice is significant for many reasons, one of them being that it also determines the order in which matrices should be multiplied. Given two matrices _M_ and _N_ that represent some transformations, if you want to first apply _M_ and then _N_, you should multiply the matrices in this order: _N_ * _M_. The same applies if you want to transform a vector _V_ by matrix _M_. The correct order of multiplicands is: _M_ * _V_.
+
+The functionaliyt provided for matrices include the commonly used operations. In addition to matrix multiplication, matrix structs contain the componentwise versions of addition, subtraction and division. The overloaded operators of these are defined as well as for equality. Other common operations are transpose, determinant and inverse, which work as one would expect. 
+
+As matrices are defined as structs rather than classes, all operations return a new copy leaving the original matrix intact. There are no mutating operations at all.
+
+
