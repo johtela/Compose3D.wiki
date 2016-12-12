@@ -2,10 +2,9 @@
 
 It is virtually impossible to write an OpenGL application without some kind of a 
 mathematical library that provides at least the basic concepts of matrix algebra. 
-OpenGL is just a graphics API, so it does not provide a library for mathematical 
-calculations. GLSL, on the other hand, has such a library built into it, but the 
-same functionality is not available in the client code, because it can be written 
-in any programming language.
+OpenGL is just a graphics API, and it does not contain a mathematics library. GLSL, 
+on the other hand, has such a library built into it. The same functionality is not 
+available in the host code, because it can be written in any programming language.
 
 So, the first need that arises is to have a mathematical library that provides at 
 least the same functionality as GLSL. Preferably the semantics of the library should 
@@ -14,11 +13,11 @@ should be defined in the same way in both. The only difference should be where t
 mathematics code is run; on CPU or on GPU.
 
 This is the motivation for adding the mathematics support to Compose3D. There is a 
-similar library in OpenTK, but it differs in many places from GLSL so Compose3D does 
+similar library in OpenTK, but it differs in many places from GLSL, so Compose3D does 
 not use it. The requirement of the math library is to have the same set of types and 
 functions for C# and for GLSL, so that the code would work the same way regardless of 
 where it is executed. For this reason we cannot use some generic mathematics library 
-like the one provided with OpenTK.
+like the one provided by OpenTK.
 
 Compose3D implements big part of the functionality available in GLSL. The purpose is 
 not only to allow writing code that can be translated to GLSL. The implementation 
@@ -26,31 +25,31 @@ works also in C#. In some cases the existing functions of `System.Math` class ca
 be used. Function provided by .NET framework are mapped to GLSL if they have same 
 interface and semantics in both languages.
 
-The math types and functions live in the `Compose3D.Maths` namespace.
+The math types and functions are located in the `Compose3D.Maths` namespace.
 
 ##Vectors
 
 Vectors lift the scalar values into _n_ th dimension. They are used to represent 
-position, direction, color, and many other things that are considered when generating
+position, direction, color, and many other things that are important when generating
 3D graphics. The main operations of vectors are the same as of scalar values: 
-addition, subraction, multiplication, and division. These are calculated in a 
-_componentwise_ manner. That is, each component of a vector is added, subracted, 
-multiplied, or divided separately; either with a same value, or wih a corresponding
+addition, subtraction, multiplication, and division. These are calculated in a 
+_componentwise_ manner. That is, each component of a vector is added, subtracted, 
+multiplied, or divided separately; either with a same value, or with a corresponding
 component of another vector.
 
-Most of the scalar operations can be generalized analogously to vectors. Also, a big
+Most of the scalar operations can be generalized analogously to vectors. A big
 part of the code in the `Compose3D.Maths` namespace is lifting the mathematic 
 operations from scalar values to vectors. Almost all of the operations are also 
 supported by GLSL, so they can be used interchangeably in the shader code.
 
-The only decimal type currently supported by Compose3D is `float`, i.e. a 32-bit 
-floating point value. This is the most commonly used decimal type in GLSL as well --
-mostly because double precision types come with a performance penalty, and they are 
-only supported by more recent graphics hardware. In most applications single precision 
-is enough to produce good quality graphics. 
+The only decimal type currently supported is `float`, i.e. a 32-bit floating point 
+value. This is the most commonly used decimal type in GLSL -- mostly because double 
+precision types come with a performance penalty, and they are only supported by the 
+more recent graphics hardware. In most applications single precision is enough to 
+produce good quality graphics. 
 
 There is an easy way to include support for double precision types to Compose3D later on, 
-though. All the vector and matrix types are parameterized by their component type. So, 
+though. All the vector and matrix types are generalized by their component type. So, 
 adding support to `double` is just a matter of adding the implementations to all of the 
 functions, which is trivial to do. Currently this is left out, just to keep the library 
 footprint a bit smaller. The support will come some time later depending on the demand.
@@ -59,7 +58,7 @@ footprint a bit smaller. The support will come some time later depending on the 
 
 The basic vector types are the same as in GLSL: `Vec2` for 2-dimensional vectors, 
 `Vec3` for 3-dimensional, and so on. Their naming convention differs from GLSL in 
-two ways. Firstly, the type names are in Pascal case, i.e. they begin with a capital 
+two ways: Firstly, the type names are in Pascal case, i.e. they begin with a capital 
 letter. The second difference is that the component type indicator is at the end of the 
 type name, not at the beginning. I.e. instead of `ivec2` the type is named `Vec2i` in 
 Compose3D. This is to prevent confusing them to interface types which also begin with 
@@ -93,8 +92,8 @@ Equality and inequality operators are overloaded, of course:
 
 There are three ways to access the vector components. The simplest way is to just to 
 reference the component by name, for example `v.Y`. The more sophisticated way is to 
-use swizzling, which is possible to implement in C#, but not with the same syntax as in 
-GLSL. For example, to access the last two components of a 3-dimensional vector, you can 
+use swizzling, which had to be implemented with a bit different syntax than in GLSL. 
+For example, to access the last two components of a 3-dimensional vector, you can 
 use the indexer property as follows:
 
     v[Coord.y, Coord.z]
@@ -112,7 +111,7 @@ These are translated to GLSL as follows:
     
     v.yx + v.zz
 
-The third way is to refer to the vector component by its index; X-component has
+The third way is to refer to a vector component by its index; X-component has
 index 0, Y-component 1, and so on. This makes it possible to iterate through the 
 components generically without hard-coding the number of dimensions. Accessing by
 index is done using the normal array syntax: `v[0] == v.X`.
@@ -126,8 +125,9 @@ the code using generics, because primitive types share no common interfaces of b
 classes, and the amount of components cannot reasonably be represented by a type.
 
 For this reason Compose3D uses a couple of tricks to reduce the duplicate code. First,
-the code for basic vector types is actually generated from T4 templates. This reduces
-the number of source lines to be maintained. There are problems which entail this 
+the code for basic vector types is actually generated from 
+[T4](https://msdn.microsoft.com/en-us/library/bb126445.aspx) templates. This reduces
+the number of source lines to be maintained. There are problems entailing this 
 approach, such as a minor change propagating through the generated code. But all in 
 all, it makes tasks like adding support for the `double` component type less laborious 
 in the future.
@@ -192,12 +192,12 @@ as follows:
 		T this[int index] { get; set; }
 
 		/// <summary>
-		/// The lengh of the vector.
+		/// The length of the vector.
 		/// </summary>
 		T Length { get; }
 
 		/// <summary>
-		/// The lengh of the vector squared. This is bit faster to calculate than the actual length
+		/// The length of the vector squared. This is bit faster to calculate than the actual length
 		/// because the square root operation is omitted.
 		/// </summary>
 		T LengthSquared { get; }
@@ -213,7 +213,7 @@ without resorting to code generation. This is especially pleasing when we can sh
 implementation with multiple component types and vector dimensions.
 
 If you are wondering why the interface contains the implementing type as its first type
-argument, there is a reson for this. This allows us to define the methods of the interface 
+argument, there is a reason for this. This allows us to define the methods of the interface 
 with concrete types instead of the interface type. So, instead of defining the addition as:
 
     IVec<T> Add (IVec<T> other)
