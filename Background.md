@@ -18,8 +18,8 @@ of special purpose functions. Typically these functions change a small part the 
 machine in a specific way.
 
 There are of course alternatives to OpenGL, if you just like to produce 3D graphics
-without diving deep into how GPUs and graphics processing work in a modern hardware.
-These might be a better alternative, especially, if you don't want to spend the time 
+without diving deep into how GPUs and graphics processing work in modern hardware.
+These might be suitable to you especially, if you don't want to spend the time 
 learning the theory behind realistic 3D graphics. The most popular alternative for .NET 
 is WPF, which is mainly targeted for desktop applications that don't need to produce 
 realistic or high-performance graphics.
