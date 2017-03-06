@@ -1,16 +1,17 @@
 #Math Support
 
 It is virtually impossible to write an OpenGL application without some kind of a 
-mathematical library that provides at least the basic concepts of linear algebra. 
+mathematics library that provides at least the basic concepts of linear algebra. 
 OpenGL is designed to be just a graphics API, so it does not include a math library. 
-GLSL, on the other hand, has such a library built into it. The same functionality is not 
-available in the host code, because it can be written in any programming language.
+GLSL, on the other hand, has the vector math functionality built into it. This functionality 
+is not available in the host code, however, because that can be written in any programming 
+language, and is thus out-of-scope of OpenGL.
 
-So, the first need that arises is to have a mathematical library that provides at 
-least the same functionality as GLSL. Preferably the semantics of the library should 
-be as close to GLSL as possible. The mathematical entities like vectors and matrices 
-should be defined in the same way in both. The only difference should be where the 
-mathematics code is run; on CPU or on GPU.
+So, if you want to use the same mathematical operations in the host code and in GLSL, an 
+additional library is required. Preferably the semantics of this library should 
+be as close to GLSL as possible. The mathematical concepts like vectors and matrices 
+should be defined in the same way. The difference should be only in where the code is run; 
+CPU or GPU.
 
 This is the motivation for adding the mathematics support to Compose3D. There is a 
 similar library in OpenTK, but it differs in many places from GLSL, so Compose3D does 
