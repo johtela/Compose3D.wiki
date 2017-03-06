@@ -4,7 +4,7 @@ It is virtually impossible to write an OpenGL application without some kind of a
 mathematics library that provides at least the basic concepts of linear algebra. 
 OpenGL is designed to be just a graphics API, so it does not include a math library. 
 GLSL, on the other hand, has the vector math functionality built into it. This functionality 
-is not available in the host code, however, because that can be written in any programming 
+is not available in the host code, however, because that might be written in any programming 
 language, and is thus out-of-scope of OpenGL.
 
 So, if you want to use the same mathematical operations in the host code and in GLSL, an 
