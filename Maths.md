@@ -1,9 +1,9 @@
 #Math Support
 
 It is virtually impossible to write an OpenGL application without some kind of a 
-mathematical library that provides at least the basic concepts of matrix algebra. 
-OpenGL is just a graphics API, and it does not contain a mathematics library. GLSL, 
-on the other hand, has such a library built into it. The same functionality is not 
+mathematical library that provides at least the basic concepts of linear algebra. 
+OpenGL is designed to be just a graphics API, so it does not include a math library. 
+GLSL, on the other hand, has such a library built into it. The same functionality is not 
 available in the host code, because it can be written in any programming language.
 
 So, the first need that arises is to have a mathematical library that provides at 
